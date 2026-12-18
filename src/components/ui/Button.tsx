@@ -25,7 +25,6 @@ export function Button({
         flex min-h-12 w-full items-center justify-center
         rounded-[10px] px-[18px] py-4
         text-center font-sans text-base font-semibold uppercase
-        transition-colors
         disabled:cursor-not-allowed disabled:opacity-50
         ${variants[variant]}
         ${className}
