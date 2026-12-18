@@ -22,7 +22,7 @@ export function EcranAccueil({ onCommencer }: Props) {
     <main className="relative flex h-dvh flex-col items-center overflow-hidden">
       <div className="relative flex h-full w-full max-w-md flex-col gap-5 px-[25px] pb-6 pt-3 lg:max-w-6xl lg:flex-row lg:items-center lg:gap-20 lg:px-12 lg:py-12">
         {/* Composition : toute la largeur sur mobile, toute la hauteur sur ordinateur */}
-        <div className="@container flex min-h-0 flex-1 items-center lg:h-full lg:w-[min(45%,calc((100dvh-6rem)*0.5346))] lg:flex-none">
+        <div className="flex min-h-0 flex-1 items-center [container-type:size] lg:h-full lg:w-[min(45%,calc((100dvh-6rem)*0.5346))] lg:flex-none">
           <DecorationsAccueil />
         </div>
 
