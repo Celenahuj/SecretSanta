@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+/* ===== Design tokens (couleurs de la maquette Figma) ===== */
+:root {
+  color-scheme: light;
+
+  --vert-noel: #10493a;
+  --vert-sapin: #075548;
+  --creme: #f8f0dc;
+  --rouge: #eb191a;
+  --vert-doux: #a4c6b8;
+  --bouton-accueil: #f0e8d6;
+  --carte: #fbf2e0;
+  --rouge-bouton: #e00809;
+  --sauge: #7ca89c;
+
+  --police-sans: 'Chivo', Arial, Helvetica, sans-serif;
+  --police-serif: 'Fraunces', Georgia, serif;
+}
+
+/* Exposition des tokens au thème Tailwind : bg-primary, text-background, etc. */
+@theme inline {
+  --color-primary: var(--vert-noel);
+  --color-secondary: var(--vert-sapin);
+  --color-background: var(--creme);
+  --color-accent: var(--rouge);
+  --color-soft: var(--vert-doux);
+  --color-button: var(--bouton-accueil);
+  --color-carte: var(--carte);
+  --color-rouge-bouton: var(--rouge-bouton);
+  --color-sauge: var(--sauge);
+
+  --font-sans: var(--police-sans);
+  --font-serif: var(--police-serif);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--vert-noel);
+  font-family: var(--police-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Réglages de Fraunces utilisés dans la maquette (axes variables) */
+.font-serif {
+  font-variation-settings: 'SOFT' 0, 'WONK' 1;
+}
