@@ -40,4 +40,6 @@ src/
 ## Déploiement
 
 - **Vercel** : importer le dépôt, preset « Vite », aucune config nécessaire.
-- **GitHub Pages** : `base: './'` est déjà configuré dans `vite.config.ts` ; publier le dossier `dist/`.
+- **GitHub Pages** : le workflow `.github/workflows/deploy.yml` construit et publie l’app à chaque push sur `main` (dans *Settings → Pages*, choisir la source « GitHub Actions »).
+
+**Démo en ligne :** https://celenahuj.github.io/SecretSanta/
