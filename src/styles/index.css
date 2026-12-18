@@ -40,9 +40,13 @@ body,
   min-height: 100%;
 }
 
-/* Fond vert derrière tout (zones de sécurité iPhone) et pas de rebond élastique de la page */
+/*
+ * Fond vert + neige derrière tout, y compris sous les barres de Safari sur iPhone.
+ * La chute de neige est animée par le composant FondNoel (Motion).
+ * Pas de rebond élastique de la page.
+ */
 html {
-  background: var(--vert-noel);
+  background: var(--vert-noel) url('../assets/neige.png') -100px 0 / 701px repeat;
   overscroll-behavior: none;
 }
 

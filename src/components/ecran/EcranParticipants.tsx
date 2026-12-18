@@ -57,54 +57,56 @@ export function EcranParticipants({ participants, onParticipantsChange, onRetour
           Qui participe ?
         </motion.h1>
 
-        <form ref={champ} className="flex w-full items-center gap-3" onSubmit={ajouterParticipant} noValidate>
-          <label className="sr-only" htmlFor="participant-name">
-            Prénom du participant
-          </label>
+        {/* Champ + message d'erreur (affiché par-dessus la liste, sans la décaler) */}
+        <div className="relative z-20 shrink-0">
+          <form ref={champ} className="flex w-full items-center gap-3" onSubmit={ajouterParticipant} noValidate>
+            <label className="sr-only" htmlFor="participant-name">
+              Prénom du participant
+            </label>
 
-          <input
-            id="participant-name"
-            autoComplete="off"
-            enterKeyHint="done"
-            placeholder="Prénom…"
-            maxLength={LONGUEUR_MAX_PRENOM + 5}
-            value={nom}
-            aria-invalid={erreur !== ''}
-            aria-describedby="participant-erreur"
-            onChange={(event) => {
-              setNom(event.target.value)
-              if (erreur) setErreur('')
-            }}
-            className={`h-[60px] min-w-0 flex-1 rounded-[15px] bg-carte px-5 text-lg text-primary outline-none placeholder:text-primary/40 focus:ring-2 ${
-              erreur ? 'ring-2 ring-accent' : 'focus:ring-soft'
-            }`}
-          />
+            <input
+              id="participant-name"
+              autoComplete="off"
+              enterKeyHint="done"
+              placeholder="Prénom…"
+              maxLength={LONGUEUR_MAX_PRENOM + 5}
+              value={nom}
+              aria-invalid={erreur !== ''}
+              aria-describedby="participant-erreur"
+              onChange={(event) => {
+                setNom(event.target.value)
+                if (erreur) setErreur('')
+              }}
+              className={`h-[60px] min-w-0 flex-1 rounded-[15px] bg-carte px-5 text-lg text-primary outline-none placeholder:text-primary/40 focus:ring-2 ${
+                erreur ? 'ring-2 ring-accent' : 'focus:ring-soft'
+              }`}
+            />
 
-          <motion.button
-            type="submit"
-            aria-label="Ajouter un participant"
-            whileTap={{ scale: 0.88 }}
-            whileHover={{ scale: 1.05 }}
-            className="flex h-[60px] w-[59px] shrink-0 items-center justify-center rounded-[10px] bg-sauge text-carte"
-          >
-            <Plus size={34} strokeWidth={2.5} />
-          </motion.button>
-        </form>
+            <motion.button
+              type="submit"
+              aria-label="Ajouter un participant"
+              whileTap={{ scale: 0.88 }}
+              whileHover={{ scale: 1.05 }}
+              className="flex h-[60px] w-[59px] shrink-0 items-center justify-center rounded-[10px] bg-sauge text-carte"
+            >
+              <Plus size={34} strokeWidth={2.5} />
+            </motion.button>
+          </form>
 
-        {/* Zone de message : hauteur fixe pour éviter que la liste ne « saute » */}
-        <div id="participant-erreur" className="min-h-10 py-2" aria-live="polite">
-          <AnimatePresence>
-            {erreur && (
-              <motion.p
-                initial={{ opacity: 0, y: -6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="inline-block rounded-md bg-accent px-3 py-1 text-sm font-bold text-white"
-              >
-                {erreur}
-              </motion.p>
-            )}
-          </AnimatePresence>
+          <div id="participant-erreur" className="absolute left-0 top-full mt-2" aria-live="polite">
+            <AnimatePresence>
+              {erreur && (
+                <motion.p
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="inline-block whitespace-nowrap rounded-md bg-accent px-3 py-1 text-sm font-bold text-white shadow-lg"
+                >
+                  {erreur}
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
 
         {/* État vide */}
@@ -114,7 +116,7 @@ export function EcranParticipants({ participants, onParticipantsChange, onRetour
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, height: 0 }}
-              className="rounded-2xl border border-dashed border-carte/60 px-4 py-6 text-center text-background/80"
+              className="mt-7 rounded-2xl border border-dashed border-carte/60 px-4 py-6 text-center text-background/80"
             >
               Aucun participant pour l’instant.
               <br />
@@ -123,7 +125,7 @@ export function EcranParticipants({ participants, onParticipantsChange, onRetour
           )}
         </AnimatePresence>
 
-        <ul className="-mx-1 flex min-h-0 w-[calc(100%+0.5rem)] flex-1 flex-col gap-5 overflow-y-auto overflow-x-hidden px-1 py-1 lg:grid lg:auto-rows-min lg:grid-cols-2 lg:gap-x-6" aria-label="Participants">
+        <ul className="-mx-1 mt-6 flex min-h-0 [mask-image:linear-gradient(to_bottom,black_calc(100%-2.5rem),transparent)] w-[calc(100%+0.5rem)] flex-1 flex-col gap-5 overflow-y-auto overflow-x-hidden px-1 py-1 lg:grid lg:auto-rows-min lg:grid-cols-2 lg:gap-x-6" aria-label="Participants">
           <AnimatePresence initial={false}>
             {participants.map((participant) => (
               <motion.li

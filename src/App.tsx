@@ -69,7 +69,7 @@ export function App() {
 
   return (
     <>
-      {/* Neige commune à tous les écrans : elle ne disparaît pas pendant les transitions */}
+      {/* Neige commune à tous les écrans (fond de la page) : elle ne disparaît pas pendant les transitions */}
       <FondNoel />
 
       <AnimatePresence mode="wait">

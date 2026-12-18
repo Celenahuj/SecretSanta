@@ -20,7 +20,7 @@ const ETAPES = [
 export function EcranAccueil({ onCommencer }: Props) {
   return (
     <main className="relative flex h-dvh flex-col items-center overflow-hidden">
-      <div className="relative flex h-full w-full max-w-md flex-col px-[25px] pb-9 pt-4 lg:max-w-6xl lg:flex-row lg:items-center lg:gap-20 lg:px-12 lg:py-12">
+      <div className="relative flex h-full w-full max-w-md flex-col gap-5 px-[25px] pb-6 pt-3 lg:max-w-6xl lg:flex-row lg:items-center lg:gap-20 lg:px-12 lg:py-12">
         {/* Composition : toute la largeur sur mobile, toute la hauteur sur ordinateur */}
         <div className="@container flex min-h-0 flex-1 items-center lg:h-full lg:w-[min(45%,calc((100dvh-6rem)*0.5346))] lg:flex-none">
           <DecorationsAccueil />
@@ -40,7 +40,7 @@ export function EcranAccueil({ onCommencer }: Props) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 1.6 }}
-            className="mb-3 text-center text-sm font-semibold text-carte/80 lg:mb-8 lg:text-left lg:text-xl"
+            className="hidden lg:mb-8 lg:block lg:text-xl lg:font-semibold lg:text-carte/80"
           >
             Tirez au sort, passez le téléphone, gardez le secret 🤫
           </motion.p>
