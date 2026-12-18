@@ -40,9 +40,15 @@ body,
   min-height: 100%;
 }
 
+/* Fond vert derrière tout (zones de sécurité iPhone) et pas de rebond élastique de la page */
+html {
+  background: var(--vert-noel);
+  overscroll-behavior: none;
+}
+
 body {
   margin: 0;
-  background: var(--vert-noel);
+  overscroll-behavior: none;
   font-family: var(--police-sans);
   -webkit-tap-highlight-color: transparent;
 }

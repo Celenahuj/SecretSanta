@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { EcranAccueil } from '@/components/ecran/EcranAccueil'
 import { EcranParticipants } from '@/components/ecran/EcranParticipants'
 import { EcranTirage } from '@/components/ecran/EcranTirage'
+import { FondNoel } from '@/components/layout/FondNoel'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { tirerAuSort, type Resultats } from '@/lib/tirage'
 
@@ -67,36 +68,42 @@ export function App() {
   }
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={ecran}
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -24 }}
-        transition={{ duration: 0.35, ease: 'easeOut' }}
-      >
-        {ecran === 'accueil' && <EcranAccueil onCommencer={() => allerA('participants')} />}
+    <>
+      {/* Neige commune à tous les écrans : elle ne disparaît pas pendant les transitions */}
+      <FondNoel />
 
-        {ecran === 'participants' && (
-          <EcranParticipants
-            participants={session.participants}
-            onParticipantsChange={modifierParticipants}
-            onRetour={() => allerA('accueil')}
-            onTirage={lancerTirage}
-          />
-        )}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={ecran}
+          className="relative z-10"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -24 }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
+        >
+          {ecran === 'accueil' && <EcranAccueil onCommencer={() => allerA('participants')} />}
 
-        {ecran === 'tirage' && session.resultats && (
-          <EcranTirage
-            participants={session.participants}
-            resultats={session.resultats}
-            dejaVus={session.dejaVus}
-            onVu={marquerCommeVu}
-            onRetour={quitterTirage}
-            onRecommencer={recommencer}
-          />
-        )}
-      </motion.div>
-    </AnimatePresence>
+          {ecran === 'participants' && (
+            <EcranParticipants
+              participants={session.participants}
+              onParticipantsChange={modifierParticipants}
+              onRetour={() => allerA('accueil')}
+              onTirage={lancerTirage}
+            />
+          )}
+
+          {ecran === 'tirage' && session.resultats && (
+            <EcranTirage
+              participants={session.participants}
+              resultats={session.resultats}
+              dejaVus={session.dejaVus}
+              onVu={marquerCommeVu}
+              onRetour={quitterTirage}
+              onRecommencer={recommencer}
+            />
+          )}
+        </motion.div>
+      </AnimatePresence>
+    </>
   )
 }

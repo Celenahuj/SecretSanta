@@ -2,12 +2,34 @@ import { motion, useReducedMotion, type TargetAndTransition, type Transition } f
 import { asset } from '@/lib/asset'
 
 /**
- * Composition de l'accueil, reproduite depuis la maquette Figma (cadre de 430 × 830 px).
- * Chaque élément est décrit par le centre et la taille de son SVG dans ce cadre,
- * puis converti en pourcentages : la composition reste fidèle quelle que soit la taille d'écran.
+ * Composition de l'accueil, reproduite depuis la maquette Figma.
+ * Chaque élément est décrit par le centre et la taille de son SVG dans le cadre Figma (px).
+ *
+ * Horizontalement, la composition occupe exactement la largeur du bouton :
+ * les éléments de la maquette s'étendent de x = 0 à x = 418,6 px, c'est notre largeur de référence.
+ *
+ * Verticalement, la maquette va du haut du 1er « ho » (y = 36) au bas du 3e (y = 819).
+ * Si l'écran est moins haut, les éléments gardent leur taille et se rapprochent :
+ * le 1er « ho » touche toujours le haut du cadre, le 3e toujours le bas.
  */
-const LARGEUR = 430
-const HAUTEUR = 830
+const LARGEUR = 418.6
+
+/** 1 px de la maquette, exprimé en unité CSS relative à la largeur du cadre (cqw). */
+const PX = 100 / LARGEUR
+
+/** Repères verticaux : centre et demi-hauteur du 1er et du 3e « ho » (boîtes après rotation). */
+const HAUT = { cy: 176.9, demi: 140.9 }
+const BAS = { cy: 711.8, demi: 107.2 }
+
+/**
+ * Position verticale du centre d'un élément.
+ * Entre les deux repères, l'espace disponible (100 % moins les demi-hauteurs des repères)
+ * est réparti proportionnellement aux positions de la maquette.
+ */
+function centreVertical(cy: number) {
+  const ratio = (cy - HAUT.cy) / (BAS.cy - HAUT.cy)
+  return `calc(${HAUT.demi * PX}cqw + ${ratio} * (100% - ${(HAUT.demi + BAS.demi) * PX}cqw))`
+}
 
 type Element = {
   nom: string
@@ -108,7 +130,9 @@ export function DecorationsAccueil() {
 
   return (
     <div
-      className="relative mx-auto aspect-[430/830] w-full max-w-[min(26.875rem,calc((100svh-9rem)*0.518))]"
+      className="relative w-full"
+      // Jamais plus haut que la maquette : au-delà, les éléments s'écarteraient trop
+      style={{ height: `min(100%, ${(819 - 36) * PX}cqw)` }}
       aria-hidden="true"
     >
       {ELEMENTS.map((el) => (
@@ -118,9 +142,12 @@ export function DecorationsAccueil() {
           className="absolute"
           style={{
             left: pc(el.cx - el.l / 2, LARGEUR),
-            top: pc(el.cy - el.h / 2, HAUTEUR),
+            // Horizontal : position et taille proportionnelles à la largeur (comme la maquette)
             width: pc(el.l, LARGEUR),
-            height: pc(el.h, HAUTEUR),
+            aspectRatio: `${el.l} / ${el.h}`,
+            // Vertical : le centre se répartit dans la hauteur disponible
+            top: centreVertical(el.cy),
+            translate: '0 -50%',
             rotate: el.rotation ? `${el.rotation}deg` : undefined,
           }}
         >

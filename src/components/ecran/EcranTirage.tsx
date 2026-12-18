@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Eye } from 'lucide-react'
-import { FondNoel } from '@/components/layout/FondNoel'
 import { Button } from '@/components/ui/Button'
 import { BoutonRetour } from '@/components/ui/BoutonRetour'
 import { Modale } from '@/components/ui/Modale'
@@ -24,18 +23,18 @@ type Fenetre = 'aucune' | 'avertissement' | 'recap' | 'quitter'
 /** Boules de Noël suspendues, qui se balancent. */
 function DecorationsTirage() {
   return (
-    <div className="pointer-events-none relative h-[clamp(14rem,42svh,25.5rem)] w-full shrink-0" aria-hidden="true">
+    <div className="pointer-events-none relative h-[clamp(7rem,calc(100dvh-31rem),25.5rem)] w-full shrink-0 lg:absolute lg:inset-x-0 lg:top-0 lg:h-[60dvh]" aria-hidden="true">
       <motion.img
         src={asset('images/boulerouge.svg')}
         alt=""
-        className="absolute left-12 top-0 h-[clamp(11rem,28svh,16.4rem)] w-auto origin-top"
+        className="absolute left-12 top-0 h-[64%] w-auto origin-top lg:left-[12%]"
         animate={{ rotate: [-6, 6, -6] }}
         transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
       />
       <motion.img
         src={asset('images/boulevert.svg')}
         alt=""
-        className="absolute right-8 top-0 h-[clamp(14rem,36svh,21rem)] w-auto origin-top"
+        className="absolute right-8 top-0 h-[82%] w-auto origin-top lg:right-[12%]"
         animate={{ rotate: [5, -5, 5] }}
         transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
       />
@@ -56,17 +55,16 @@ export function EcranTirage({ participants, resultats, dejaVus, onVu, onRetour, 
   const fermer = () => setFenetre('aucune')
 
   return (
-    <main className="relative isolate flex min-h-svh w-full justify-center overflow-hidden bg-primary">
-      <FondNoel />
+    <main className="relative isolate flex h-dvh w-full justify-center overflow-hidden">
       <BoutonRetour onClick={() => setFenetre('quitter')} />
 
-      <div className="relative z-10 flex min-h-svh w-full max-w-md flex-col px-5 pb-8 min-[400px]:px-[34px]">
+      <div className="relative z-10 flex h-full w-full max-w-md flex-col px-5 pb-6 min-[400px]:px-[34px] lg:static lg:justify-center lg:py-12">
         <DecorationsTirage />
 
         <AnimatePresence mode="wait">
           {selection ? (
             /* --- Étape 2 : révélation pour le participant choisi --- */
-            <motion.div key={`carte-${selection}`} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.25 }}>
+            <motion.div key={`carte-${selection}`} className="relative" exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.25 }}>
               <CarteRevelation
                 participant={selection}
                 destinataire={resultats[selection]}
@@ -84,7 +82,7 @@ export function EcranTirage({ participants, resultats, dejaVus, onVu, onRetour, 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="flex flex-col items-center gap-6 rounded-2xl bg-carte px-6 py-7 text-primary shadow-2xl"
+              className="relative flex min-h-0 flex-col items-center gap-5 rounded-2xl bg-carte px-6 py-7 text-primary shadow-2xl"
               aria-label="Choix du participant"
             >
               <Etiquette>
@@ -92,7 +90,7 @@ export function EcranTirage({ participants, resultats, dejaVus, onVu, onRetour, 
               </Etiquette>
 
               {toutLeMondeAVu ? (
-                <div className="text-center">
+                <div className="shrink-0 text-center">
                   <motion.p
                     className="text-6xl"
                     animate={{ rotate: [0, -10, 10, 0], scale: [1, 1.15, 1] }}
@@ -104,14 +102,14 @@ export function EcranTirage({ participants, resultats, dejaVus, onVu, onRetour, 
                   <p className="mt-2 text-sm opacity-70">Joyeuses fêtes et bons cadeaux 🎁</p>
                 </div>
               ) : (
-                <p className="text-center text-sm opacity-80">
+                <p className="shrink-0 text-center text-sm opacity-80">
                   Touche ton prénom pour découvrir à qui tu offres un cadeau.
                 </p>
               )}
 
               {/* Grille des prénoms, apparition en cascade */}
               <motion.ul
-                className="grid w-full grid-cols-2 gap-3"
+                className="-mx-1 grid min-h-0 w-[calc(100%+0.5rem)] grid-cols-2 gap-3 overflow-y-auto px-1 py-1"
                 initial="cache"
                 animate="visible"
                 variants={{ visible: { transition: { staggerChildren: 0.06 } } }}
@@ -144,12 +142,12 @@ export function EcranTirage({ participants, resultats, dejaVus, onVu, onRetour, 
                 })}
               </motion.ul>
 
-              <p className="text-xs font-bold uppercase opacity-60" aria-live="polite">
+              <p className="shrink-0 text-xs font-bold uppercase opacity-60" aria-live="polite">
                 {dejaVus.length} / {participants.length} ont découvert
               </p>
 
               {toutLeMondeAVu && (
-                <Button variant="rouge" onClick={onRecommencer}>
+                <Button variant="rouge" onClick={onRecommencer} className="shrink-0">
                   Nouveau Secret Santa
                 </Button>
               )}
@@ -162,7 +160,7 @@ export function EcranTirage({ participants, resultats, dejaVus, onVu, onRetour, 
           <button
             type="button"
             onClick={() => setFenetre('avertissement')}
-            className="mx-auto mt-6 flex items-center gap-2 text-sm text-background/80 underline underline-offset-4"
+            className="relative mx-auto mt-4 flex shrink-0 items-center gap-2 text-sm text-background/80 underline underline-offset-4"
           >
             <Eye size={16} /> Voir le récapitulatif complet
           </button>

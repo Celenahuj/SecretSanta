@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react'
 import { AnimatePresence, motion, useAnimate } from 'motion/react'
 import { Plus, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
-import { FondNoel } from '@/components/layout/FondNoel'
 import { BoutonRetour } from '@/components/ui/BoutonRetour'
 import { MIN_PARTICIPANTS, LONGUEUR_MAX_PRENOM, nettoyerPrenom, validerPrenom } from '@/lib/participants'
 
@@ -45,16 +44,15 @@ export function EcranParticipants({ participants, onParticipantsChange, onRetour
   }
 
   return (
-    <main className="relative flex min-h-svh w-full flex-col items-center overflow-x-hidden bg-primary">
-      <FondNoel />
+    <main className="relative flex h-dvh w-full flex-col items-center overflow-hidden">
       <BoutonRetour onClick={onRetour} />
 
-      <div className="relative z-10 flex min-h-svh w-full max-w-md flex-col px-5 pb-8 pt-22 sm:px-8 sm:pt-24">
+      <div className="relative z-10 flex h-full w-full max-w-md flex-col px-5 pb-8 pt-20 sm:px-8 sm:pt-24 lg:max-w-3xl lg:pb-12 lg:pt-28">
         <motion.h1
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="mb-6 font-serif text-[40px] font-bold leading-tight text-background"
+          className="mb-6 font-serif text-[40px] font-bold leading-tight text-background lg:mb-10 lg:text-6xl"
         >
           Qui participe ?
         </motion.h1>
@@ -116,7 +114,7 @@ export function EcranParticipants({ participants, onParticipantsChange, onRetour
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, height: 0 }}
-              className="rounded-xl border border-dashed border-carte/60 rounded-2xl px-4 py-6 text-center text-background/80"
+              className="rounded-2xl border border-dashed border-carte/60 px-4 py-6 text-center text-background/80"
             >
               Aucun participant pour l’instant.
               <br />
@@ -125,7 +123,7 @@ export function EcranParticipants({ participants, onParticipantsChange, onRetour
           )}
         </AnimatePresence>
 
-        <ul className="flex w-full flex-col gap-5" aria-label="Participants">
+        <ul className="-mx-1 flex min-h-0 w-[calc(100%+0.5rem)] flex-1 flex-col gap-5 overflow-y-auto overflow-x-hidden px-1 py-1 lg:grid lg:auto-rows-min lg:grid-cols-2 lg:gap-x-6" aria-label="Participants">
           <AnimatePresence initial={false}>
             {participants.map((participant) => (
               <motion.li
@@ -135,7 +133,7 @@ export function EcranParticipants({ participants, onParticipantsChange, onRetour
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: 60, scale: 0.9, transition: { duration: 0.2 } }}
                 transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                className="flex h-[60px] items-center justify-between gap-4 rounded-2xl border border-carte bg-primary px-[18px]"
+                className="flex h-[60px] shrink-0 items-center justify-between gap-4 rounded-2xl border border-carte bg-primary px-[18px]"
               >
                 <span className="min-w-0 truncate font-serif text-[30px] font-semibold text-carte">
                   {participant}
@@ -156,7 +154,7 @@ export function EcranParticipants({ participants, onParticipantsChange, onRetour
           </AnimatePresence>
         </ul>
 
-        <div className="mt-auto w-full pt-10">
+        <div className="mx-auto w-full shrink-0 pt-4 lg:max-w-md">
           <p className="mb-3 text-center text-sm text-background/80" aria-live="polite">
             {manquants > 0
               ? `Encore ${manquants} participant${manquants > 1 ? 's' : ''} pour lancer le tirage`

@@ -31,7 +31,7 @@ export function Modale({ ouverte, titre, onFermer, children }: Props) {
             role="dialog"
             aria-modal="true"
             aria-label={titre}
-            className="max-h-[85svh] w-full max-w-md overflow-y-auto rounded-xl bg-background p-6 text-secondary shadow-2xl"
+            className="max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-xl bg-background p-6 text-secondary shadow-2xl"
             initial={{ opacity: 0, y: 60, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.95 }}
